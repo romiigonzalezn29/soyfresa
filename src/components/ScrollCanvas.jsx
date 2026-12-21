@@ -36,6 +36,8 @@ export default function ScrollCanvas({ images }) {
 
       const cw = window.innerWidth;
       const ch = window.innerHeight;
+
+      
       const imgRatio = img.width / img.height;
       const canvasRatio = cw / ch;
 
