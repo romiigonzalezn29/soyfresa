@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const FRAME_COUNT = 270;
+export const FRAME_COUNT = 375;
 
 export function getFramePath(i) {
   return `/frames/frame_${String(i + 1).padStart(4, '0')}.webp`;
