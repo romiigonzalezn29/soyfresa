@@ -20,10 +20,13 @@ export default function Experience({ framesRef }) {
       <div className="grano" aria-hidden="true" />
 
       <div className="portada-texto">
-        <p>Frutillas, crema y galletas, hecho al momento</p>
         <button type="button" className="boton" onClick={reproducir}>
           Ver cómo se prepara
         </button>
+        <p className="indicador">
+          Deslizá para armarlo
+          <span className="indicador-flecha" aria-hidden="true" />
+        </p>
       </div>
 
       {CAPITULOS.map(({ id, titulo, frase }, i) => (
