@@ -1,26 +1,36 @@
 import { useState } from 'react';
+import Carrito from './components/Carrito';
+import Experience from './components/Experience';
+import Header from './components/Header';
+import Pedido from './components/Pedido';
+import Pie from './components/Pie';
 import Preloader from './components/Preloader';
-import Hero from './components/Hero';
-import ScrollCanvas from './components/ScrollCanvas';
-import FinalProduct from './components/FinalProduct';
-import useFramePreloader from './hooks/useFramePreloader';
+import useCart from './hooks/useCart';
+import useFrameSequence from './hooks/useFrameSequence';
 
 export default function App() {
-  const { images, progress, loaded } = useFramePreloader();
-  const [entered, setEntered] = useState(false);
+  const { framesRef, progress, ready } = useFrameSequence();
+  const carrito = useCart();
+  const [abierto, setAbierto] = useState(false);
 
   return (
     <>
-      {!entered && (
-        <Preloader progress={progress} onEnter={() => setEntered(true)} />
-      )}
-
-      {loaded && (
-        <main className={entered ? 'opacity-100' : 'opacity-0'}>
-          <Hero />
-          <ScrollCanvas images={images} />
-          <FinalProduct />
-        </main>
+      <Preloader progress={progress} ready={ready} />
+      {ready && (
+        <>
+          <Header cantidad={carrito.cantidad} onAbrirCarrito={() => setAbierto(true)} />
+          <main id="inicio">
+            <Experience framesRef={framesRef} />
+            <Pedido
+              onAgregar={(item) => {
+                carrito.agregar(item);
+                setAbierto(true);
+              }}
+            />
+            <Pie />
+          </main>
+          <Carrito abierto={abierto} onCerrar={() => setAbierto(false)} carrito={carrito} />
+        </>
       )}
     </>
   );

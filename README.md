@@ -1,16 +1,23 @@
-# React + Vite
+# Creme
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Experiencia scrollytelling: un postre de frutillas, crema y galletas que se arma con el scroll.
+Marca ficticia, creada como proyecto de portfolio.
 
-Currently, two official plugins are available:
+Incluye una tienda simulada con armado del pedido y carrito (sin pagos ni datos personales).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
+React, Vite, Tailwind CSS v4, GSAP (ScrollTrigger y SplitText) y Lenis.
 
-## React Compiler
+## Decisiones técnicas
+- **Secuencia en canvas:** 375 frames verticales dibujados en modo "contain", sin estirar.
+- **Carga progresiva:** primero 1 de cada 6 frames; el resto llega en segundo plano.
+- **Portada en capas:** el título queda entre el fondo y un recorte de las frutillas.
+- **Una sola línea de tiempo:** las unidades son frames, así los textos quedan sincronizados.
+- **Movimiento reducido:** se respeta `prefers-reduced-motion`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Correr el proyecto
+```bash
+npm install
+npm run dev
+```
+El contenido y los tiempos se editan en `src/config/story.js`.
