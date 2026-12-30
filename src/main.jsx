@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/dm-serif-display';
+import '@fontsource/anton';
 import '@fontsource-variable/inter';
 import './index.css';
 import App from './App.jsx';

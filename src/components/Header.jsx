@@ -5,6 +5,7 @@ export default function Header({ cantidad, onAbrirCarrito }) {
     <header className="header">
       <a href="#inicio" className="header-marca">{MARCA}</a>
       <nav aria-label="Principal">
+        <a href="#adentro">Ingredientes</a>
         <a href="#pedir">Armá el tuyo</a>
         <a href="#preguntas">Preguntas</a>
       </nav>

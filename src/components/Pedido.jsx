@@ -27,9 +27,10 @@ export default function Pedido({ onAgregar }) {
   };
 
   return (
-    <section id="pedir" className="seccion pedido">
+    <section id="pedir" className="franja-roja">
+      <div className="seccion pedido">
       <img
-        src="/frames/frame_0375.webp"
+        src="/vaso/frame_0375.webp"
         alt="Postre Creme con frutillas, crema y galletas de chocolate"
         width="720"
         height="1280"
@@ -78,6 +79,7 @@ export default function Pedido({ onAgregar }) {
           </button>
         </div>
       </form>
+      </div>
     </section>
   );
 }

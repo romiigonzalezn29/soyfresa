@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Adentro from './components/Adentro';
 import Carrito from './components/Carrito';
 import Experience from './components/Experience';
 import Header from './components/Header';
@@ -21,6 +22,7 @@ export default function App() {
           <Header cantidad={carrito.cantidad} onAbrirCarrito={() => setAbierto(true)} />
           <main id="inicio">
             <Experience framesRef={framesRef} />
+            <Adentro />
             <Pedido
               onAgregar={(item) => {
                 carrito.agregar(item);

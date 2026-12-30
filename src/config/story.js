@@ -1,22 +1,13 @@
-/** Todo el contenido y los tiempos de la historia. Las unidades son frames. */
+/** Contenido de la historia. `frame` es el punto de la secuencia donde termina cada paso. */
 export const MARCA = 'Creme';
 export const FRAME_COUNT = 375;
 export const getFramePath = (i) =>
-  `/frames/frame_${String(i + 1).padStart(4, '0')}.webp`;
+  `/vaso/frame_${String(i + 1).padStart(4, '0')}.webp`;
 
-export const INTRO = 40; // portada, antes de que la secuencia empiece a moverse
-export const CIERRE = 70; // pausa sobre el postre terminado
-export const TOTAL = INTRO + FRAME_COUNT - 1 + CIERRE;
-
-// desde / hasta: número de frame en el que se ve cada momento
-export const CAPITULOS = [
-  { id: 'frutillas', titulo: 'Frutillas', frase: 'Cortadas, frescas, en el aire.', desde: 25, hasta: 140, luz: '#e63946' },
-  { id: 'crema', titulo: 'Crema', frase: 'Cae lenta y las abraza.', desde: 155, hasta: 228, luz: '#f3dfb8' },
-  { id: 'galletas', titulo: 'Galletas', frase: 'El crujido llega al final.', desde: 238, hasta: 308, luz: '#a8683a' },
+export const PASOS = [
+  { id: 'portada', nombre: 'Inicio', titulo: 'Creme', frase: 'Frutillas, crema y galletas en un solo vaso.', frame: 0, fondo: '#c8102e', tinta: '#fff1dc' },
+  { id: 'frutillas', nombre: 'Frutillas', titulo: 'Frutillas', frase: 'Cortadas en el momento, frescas, en el aire.', frame: 110, fondo: '#ffc2cc', tinta: '#8d0a20' },
+  { id: 'crema', nombre: 'Crema', titulo: 'Crema', frase: 'Cae lenta y abraza cada frutilla. Capa por capa.', frame: 232, fondo: '#fff1dc', tinta: '#c8102e' },
+  { id: 'galletas', nombre: 'Galletas', titulo: 'Galletas', frase: 'De chocolate. El crujido llega al final.', frame: 305, fondo: '#ffd23f', tinta: '#3a140c' },
+  { id: 'listo', nombre: 'Listo', titulo: 'Tu Creme', frase: 'Se arma frente a vos.', frame: FRAME_COUNT - 1, fondo: '#3a140c', tinta: '#fff1dc' },
 ];
-
-export const FINAL = {
-  desde: 320,
-  frase: 'Se arma frente a vos.',
-  ingredientes: ['Frutillas frescas', 'Crema suave', 'Galletas de chocolate', 'Borde de chocolate y granas'],
-};
